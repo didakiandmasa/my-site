@@ -76,6 +76,8 @@
   .step b { color: var(--ink); display: block; }
   .step span { color: var(--muted); }
 
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 8px 16px; font-weight: 600; color: var(--ink); font-size: .93rem; }
   .redact { display: inline-block; vertical-align: -.08em; height: 1em; width: 6.5em; background: var(--ink); border-radius: 4px; }
   .redact.s { width: 3.6em; }
   .hid { font-size: .8rem; font-weight: 600; color: var(--muted); font-family: system-ui, sans-serif; margin-left: 8px; }
@@ -131,9 +133,9 @@
 <main class="view on" id="v-home">
   <div class="hero">
     <div class="wrap">
-      <div class="kicker">Community management and moderation</div>
-      <h1>I keep online communities safe, organized and welcoming.</h1>
-      <p>I'm akiandmasa. For 8 years I've worked in Discord communities, in roles up to management and leadership, and I'm currently CEO and Developer at The Trusted Community (TTC), a group focused on protecting Discord users.</p>
+      <div class="kicker">akiandmasa &middot; Community management and moderation</div>
+      <h1>Community manager and moderator with 8 years of leadership experience.</h1>
+      <p>I lead teams, moderate communities and support members across more than 100 servers. I'm calm under pressure, fair in my decisions and committed to keeping people safe, supported and welcome.</p>
       <div class="btns">
         <a class="btn primary" href="#experience">See my experience</a>
         <a class="btn ghost" href="#contact">Get in touch</a>
@@ -143,43 +145,51 @@
 
   <div class="wrap">
     <div class="stats">
-      <div class="stat"><b>100+</b><span>servers I've been staff on</span></div>
-      <div class="stat"><b>8 yrs</b><span>working in communities, since 2018</span></div>
-      <div class="stat"><b>CEO</b><span>of TTC, plus Jufo Events manager</span></div>
-      <div class="stat"><b>3</b><span>platforms: Discord, Minecraft, YouTube</span></div>
+      <div class="stat"><b>100+</b><span>servers staffed</span></div>
+      <div class="stat"><b>8 years</b><span>in online communities, since 2018</span></div>
+      <div class="stat"><b>100k+</b><span>members in the largest community I've worked in</span></div>
+      <div class="stat"><b>6+</b><span>platforms, from Discord to TikTok</span></div>
     </div>
+<section>
+      <div class="head">
+        <div class="kicker">Experience at a glance</div>
+        <h2>Positions I've held.</h2>
+        <p>From entry-level helper to chief executive, I've worked at every level of a community team.</p>
+      </div>
+      <div class="chips"><span class="chip">CEO</span><span class="chip">Owner</span><span class="chip">Co-owner</span><span class="chip">President</span><span class="chip">Community Manager</span><span class="chip">Manager</span><span class="chip">Support Manager</span><span class="chip">Marketing Manager</span><span class="chip">Administrator</span><span class="chip">Senior Moderator</span><span class="chip">Head Moderator</span><span class="chip">Moderator</span><span class="chip">Senior Support</span><span class="chip">Developer</span><span class="chip">Helper</span></div>
+    </section>
 
     <section>
       <div class="head">
         <div class="kicker">What I do</div>
-        <h2>What I do.</h2>
-        <p>Running a community takes more than enforcing rules. These are the parts I handle.</p>
+        <h2>Core responsibilities.</h2>
+        <p>Running a community takes more than enforcing rules. These are the areas I'm responsible for.</p>
       </div>
       <div class="grid">
         <div class="card">
           <span class="tag">Moderation</span>
           <h3>Keeping spaces safe</h3>
-          <p>I handle reports, enforce rules fairly and deal with spam and rule-breaking before it grows. I stay calm and explain my decisions so members trust the team.</p>
+          <p>I manage reports, enforce rules consistently and deal with spam and rule-breaking before it escalates. I explain decisions so members trust the team.</p>
         </div>
         <div class="card">
           <span class="tag">Management</span>
           <h3>Leading the team</h3>
-          <p>I organize staff, set direction and make the calls that need making. I've done it as a manager, an owner and a CEO.</p>
+          <p>I organize and train staff, set direction and make decisions. I've done this as a manager, owner, co-owner and CEO.</p>
         </div>
         <div class="card">
           <span class="tag">Events</span>
           <h3>Hosting events</h3>
-          <p>I've worked with event communities and I know how to plan, announce and host events that bring people together.</p>
+          <p>I plan, announce and host community events, and have worked with several event-focused communities.</p>
         </div>
         <div class="card">
           <span class="tag">Support</span>
           <h3>Helping people</h3>
-          <p>I answer questions, guide new members and follow up with people who need help. Support servers for bots are a big part of my background.</p>
+          <p>I answer questions, onboard new members and follow up with people who need help. Technical support for bot communities is a large part of my background.</p>
         </div>
         <div class="card">
           <span class="tag">Development</span>
           <h3>Dev-side experience</h3>
-          <p>I have experience on the development side from working in and around communities and bots, and I'm still learning more.</p>
+          <p>I have hands-on experience on the development side of communities and bots, and I continue to build on it.</p>
         </div>
       </div>
     </section>
@@ -198,7 +208,7 @@
         <div>
           <span class="tag">Current</span>
           <h3>Jufo Events</h3>
-          <p>I'm the Community Manager. I plan and host events, and I also run the community's Discord server day to day.</p>
+          <p>I'm a community manager, and I run the Discord server and the community. I plan and host events and keep members active and welcome.</p>
         </div>
       </div>
       <div class="btns"><a class="btn primary" href="#experience">Full experience</a></div>
@@ -225,7 +235,7 @@
     <div class="wrap">
       <div class="kicker">Experience</div>
       <h1 style="font-size:clamp(2rem,4.5vw,3rem)">Eight years of community work.</h1>
-      <p>Staff on more than 100 servers across Discord, Minecraft and YouTube communities, with leadership roles at the top.</p>
+      <p>Staff on more than 100 servers across Discord, YouTube, TikTok, Twitch, WhatsApp and game communities, with leadership roles at the top.</p>
     </div>
   </div>
   <div class="wrap">
@@ -237,7 +247,7 @@
           <div class="card">
             <span class="tag">CEO &middot; Developer</span>
             <h3>The Trusted Community (TTC)</h3>
-            <p>An online safety and trust community protecting Discord users. I'm currently both CEO and Developer here. I've also been Owner and President in the past. I stepped away once and came back.</p>
+            <p>An online safety and trust community protecting Discord users. I'm currently both CEO and Developer here.</p>
             <ul>
               <li>Lead the team and set the direction of the community.</li>
               <li>Focus on keeping Discord users safe.</li>
@@ -252,48 +262,13 @@
           <div class="card">
             <span class="tag">Community Manager</span>
             <h3>Jufo Events</h3>
-            <p>I'm the community manager for Jufo's events. I plan and host community events, keep the community active and welcoming around them, and I also run the Discord server.</p>
+            <p>I'm a community manager for Jufo Events, and I run the Discord server and the community. I plan and host events and keep members active, informed and welcome.</p>
             <ul>
               <li>Plan and host events for members.</li>
-              <li>Run the Discord server day to day.</li>
+              <li>Run the Discord server and the wider community.</li>
               <li>Coordinate the staff who run them.</li>
               <li>Keep participants engaged and the space friendly.</li>
             </ul>
-          </div>
-        </div>
-
-        <div class="tl past">
-          <div class="meta">Earlier</div>
-          <div class="card">
-            <span class="tag">Support Manager &middot; Marketing Manager &middot; Senior Support</span>
-            <h3><span class="redact" role="img" aria-label="Name hidden"></span><span class="hid">name hidden</span></h3>
-            <p>The support server for an anti-spam tool, where users come for help setting it up and dealing with spam on their servers. I held three roles here: support manager, marketing manager and senior support.</p>
-            <ul>
-              <li>Handled the technical support questions.</li>
-              <li>Managed the support team as support manager.</li>
-              <li>Worked on marketing as marketing manager.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tl past">
-          <div class="meta">Earlier</div>
-          <div class="grid">
-            <div class="card">
-              <span class="tag">Community Manager</span>
-              <h3>Grinders Paradise</h3>
-              <p>I was the community manager, looking after the members, the staff team and the day-to-day running of the community.</p>
-            </div>
-            <div class="card">
-              <span class="tag">Co-owner</span>
-              <h3>Gigi's Gen (GGS)</h3>
-              <p>I was a co-owner, sharing the responsibility for running the community and making the big decisions with the other owner.</p>
-            </div>
-            <div class="card">
-              <h3><span class="redact s" role="img" aria-label="Name hidden"></span><span class="hid">name hidden</span></h3>
-              <span class="tag">Senior moderator</span>
-              <p>I reached senior moderator, one step below admin, and was close to being promoted. I moderated day to day and helped guide the rest of the moderation team.</p>
-            </div>
           </div>
         </div>
 
@@ -326,8 +301,56 @@
         <div class="tl past">
           <div class="meta">Overall</div>
           <div class="card">
-            <h3>100+ servers across 3 platforms</h3>
-            <p>Discord, Minecraft and YouTube communities, in staff, senior moderator, management and leadership roles. Across these I've learned how to moderate, run a team and support the people in a community.</p>
+            <h3>100+ servers across 6+ platforms</h3>
+            <p>Discord, YouTube, TikTok, Twitch, WhatsApp, Minecraft and other game communities, in staff, senior moderator, management and leadership roles. Across these I've learned how to moderate, run a team and support the people in a community.</p>
+          </div>
+        </div>
+
+        <div class="tl past">
+          <div class="meta">Former roles</div>
+          <div class="grid">
+            <div class="card">
+              <span class="tag">Manager</span>
+              <h3>Grinders Paradise</h3>
+              <p>As community manager I looked after the staff team, the members and the day-to-day running of the community.</p>
+              <ul><li>2k+ members.</li></ul>
+            </div>
+            <div class="card">
+              <span class="tag">Helper</span>
+              <h3>Mettalstate</h3>
+              <p>A very large community of over 100,000 members, where I helped members as part of the team.</p>
+              <ul><li>100k+ members.</li></ul>
+            </div>
+            <div class="card">
+              <span class="tag">Support Manager</span>
+              <h3><span class="redact" role="img" aria-label="Name hidden"></span><span class="hid">name hidden</span></h3>
+              <p>The support server for an anti-spam tool, where users come for help setting it up and dealing with spam on their servers. I handled the technical support side.</p>
+              <ul><li>1k+ members.</li></ul>
+            </div>
+            <div class="card">
+              <span class="tag">Admin</span>
+              <h3>Fave</h3>
+              <p>A community where I was an admin, helping run the server and keep it in order.</p>
+              <ul><li>8k+ members.</li></ul>
+            </div>
+            <div class="card">
+              <span class="tag">Owner</span>
+              <h3>Flames Paradise</h3>
+              <p>A community I owned, responsible for the team, the rules and the direction of the server.</p>
+              
+            </div>
+            <div class="card">
+              <span class="tag">Head Moderator</span>
+              <h3><span class="redact s" role="img" aria-label="Name hidden"></span><span class="hid">name hidden</span></h3>
+              <p>A YouTuber's community, where I was head moderator. I led the moderation team and was close to being promoted to admin.</p>
+              <ul><li>1.3k+ members.</li></ul>
+            </div>
+            <div class="card">
+              <span class="tag">Co-owner</span>
+              <h3>GGS Gen</h3>
+              <p>A Minecraft server where I was co-owner, sharing the running of the community and the big decisions.</p>
+              
+            </div>
           </div>
         </div>
 
@@ -344,8 +367,9 @@
         <div class="card"><span class="tag">Moderation</span><h3>Calm, fair enforcement</h3><p>I deal with reports, spam and conflict quickly and evenly, and I explain decisions so members trust the team.</p></div>
         <div class="card"><span class="tag">Leadership</span><h3>Running and training a team</h3><p>I've led teams as manager, owner, president and CEO. I organize staff, train new people and make decisions when they're needed.</p></div>
         <div class="card"><span class="tag">Events</span><h3>Hosting that people enjoy</h3><p>I plan, announce and host events, and I've worked with several event communities.</p></div>
-        <div class="card"><span class="tag">Support</span><h3>Patient, kind help</h3><p>I answer questions, guide new members and check in on people who are struggling.</p></div>
+        <div class="card"><span class="tag">Support</span><h3>Patient, kind help</h3><p>I answer questions, guide new members and check in on people who are struggling. I help for free.</p></div>
         <div class="card"><span class="tag">Communication</span><h3>Clear writing</h3><p>Announcements, update posts and changelogs that people actually read and understand.</p></div>
+        <div class="card"><span class="tag">Availability</span><h3>Almost always online</h3><p>I'm online almost 24/7, so questions and problems get a quick response, whatever the time zone.</p></div>
         <div class="card"><span class="tag">Development</span><h3>Dev-side knowledge</h3><p>Experience around bots and the technical side of communities, and I keep learning.</p></div>
       </div>
     </section>
@@ -392,7 +416,7 @@
     <div class="contact">
       <div class="kicker">Contact</div>
       <h2>Need help with a community?</h2>
-      <p>If you're looking for someone to moderate, manage or support your server, message me on Discord.</p>
+      <p>If you're looking for someone to moderate, manage or support your server, message me on Discord. I'm online almost 24/7, and I help for free.</p>
       <div class="handle"><span id="h">akiandmasa</span><button class="btn primary" id="cp">Copy</button></div>
     </div>
   </div>
