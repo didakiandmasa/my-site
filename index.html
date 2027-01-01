@@ -3,114 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>didakiandmasa | Community management and moderation</title>
-<meta name="description" content="didakiandmasa: community manager and moderator. Staff on 100+ servers over 8 years, currently CEO of TTC.">
+<title>didakiandmasa</title>
+<meta name="description" content="didakiandmasa: community manager and moderator. Staff on 100+ servers over 8 years, currently a developer at TTC.">
 <style>
-  :root {
-    --ink: #0f1f2e; --ink2: #1b3347; --text: #1c2b39; --muted: #55677a;
-    --bg: #f6f8f7; --card: #ffffff; --line: #dbe3e0;
-    --accent: #0d8a78; --accent-dark: #0a6b5d; --accent-tint: #e2f3ef; --sand: #e9c77b;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
-  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: var(--ink); line-height: 1.2; }
-  a { color: var(--accent-dark); }
-  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
-
-  header { position: sticky; top: 0; z-index: 10; background: var(--ink); border-bottom: 1px solid #ffffff14; }
-  nav { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
-  .brand { color: #fff; font-family: Georgia, serif; font-size: 1.15rem; text-decoration: none; letter-spacing: .02em; }
-  nav ul { list-style: none; display: flex; gap: 6px; }
-  nav ul a { color: #b9c8d4; text-decoration: none; font-size: .92rem; padding: 8px 14px; border-radius: 8px; }
-  nav ul a:hover { color: #fff; background: #ffffff12; }
-  nav ul a.on { color: #fff; background: var(--accent); }
-
-  .view { display: none; }
-  .view.on { display: block; }
-
-  .hero { background: linear-gradient(160deg, var(--ink) 0%, var(--ink2) 100%); color: #d6e2ea; padding: 88px 0 80px; }
-  .kicker { color: var(--accent); font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 12px; }
-  .hero .kicker { color: var(--sand); }
-  .hero h1 { color: #fff; font-size: clamp(2.2rem, 5.5vw, 3.6rem); max-width: 760px; margin-bottom: 20px; }
-  .hero p { max-width: 620px; font-size: 1.1rem; }
-  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-  .btn { display: inline-block; padding: 12px 24px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; font-size: .95rem; font-family: inherit; }
-  .btn.primary { background: var(--accent); color: #fff; }
-  .btn.primary:hover { background: var(--accent-dark); }
-  .btn.ghost { border-color: #ffffff55; color: #fff; }
-  .btn.ghost:hover { background: #ffffff14; }
-  .btn.dark { border-color: var(--line); color: var(--ink); background: var(--card); }
-  .btn.dark:hover { border-color: var(--accent); }
-
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-top: -40px; position: relative; }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: 0 8px 24px #0f1f2e12; }
-  .stat b { display: block; font-family: Georgia, serif; font-size: 2.2rem; color: var(--accent-dark); line-height: 1.1; }
-  .stat span { color: var(--muted); font-size: .9rem; }
-
-  section { padding: 72px 0 8px; }
-  .head { margin-bottom: 30px; }
-  .head h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); }
-  .head p { color: var(--muted); max-width: 640px; margin-top: 10px; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
-  .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
-  .card p { color: var(--muted); }
-  .card ul { margin: 12px 0 0 18px; color: var(--muted); display: grid; gap: 5px; }
-  .tag { display: inline-block; font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-dark); background: var(--accent-tint); padding: 3px 10px; border-radius: 99px; margin-bottom: 12px; }
-
-  .feature { background: var(--ink); color: #c9d8e3; border-radius: 18px; padding: 38px; display: grid; gap: 34px; grid-template-columns: 1fr 1fr; align-items: start; margin-bottom: 20px; }
-  .feature h3 { color: #fff; font-size: 1.7rem; margin-bottom: 10px; }
-  .feature .tag { background: #ffffff14; color: var(--sand); }
-  .roles { display: grid; gap: 8px; }
-  .roles div { background: #ffffff0f; border: 1px solid #ffffff1f; border-radius: 10px; padding: 10px 14px; color: #fff; font-weight: 600; display: flex; justify-content: space-between; }
-  .roles div.old { background: transparent; color: #8fa3b3; text-decoration: line-through; text-decoration-color: #8fa3b3; }
-  .roles div.old span { color: #8fa3b3; text-decoration: none; display: inline-block; }
-  .roles div span { color: var(--sand); font-weight: 500; font-size: .85rem; }
-  @media (max-width: 760px) { .feature { grid-template-columns: 1fr; padding: 28px; } }
-
-  .steps { display: grid; gap: 14px; counter-reset: s; }
-  .step { display: grid; grid-template-columns: 44px 1fr; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
-  .step::before { counter-increment: s; content: counter(s); width: 38px; height: 38px; border-radius: 50%; background: var(--accent-tint); color: var(--accent-dark); font-weight: 700; display: grid; place-items: center; }
-  .step b { color: var(--ink); display: block; }
-  .step span { color: var(--muted); }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-  .chip { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 8px 16px; font-weight: 600; color: var(--ink); font-size: .93rem; }
-  .redact { display: inline-block; vertical-align: -.08em; height: 1em; width: 6.5em; background: var(--ink); border-radius: 4px; }
-  .redact.s { width: 3.6em; }
-  .hid { font-size: .8rem; font-weight: 600; color: var(--muted); font-family: system-ui, sans-serif; margin-left: 8px; }
-
-  .timeline { border-left: 2px solid var(--line); margin-left: 8px; padding-left: 28px; display: grid; gap: 22px; }
-  .tl { position: relative; }
-  .tl::before { content: ""; position: absolute; left: -36px; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); }
-  .tl.past::before { background: #9db0a9; }
-  .meta { color: var(--muted); font-size: .9rem; margin-bottom: 10px; }
-
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-  .skill { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 16px 20px; }
-  .skill b { color: var(--ink); display: block; }
-  .skill span { color: var(--muted); font-size: .94rem; }
-
-  .about { display: grid; grid-template-columns: 1fr 300px; gap: 28px; align-items: start; }
-  .about .facts { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
-  .about .facts li { list-style: none; display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .93rem; }
-  .about .facts li:last-child { border: 0; }
-  .about .facts li span:first-child { color: var(--muted); }
-  .about .facts li span:last-child { color: var(--ink); font-weight: 600; text-align: right; }
-  .prose p { margin-bottom: 16px; color: var(--muted); font-size: 1.04rem; }
-  .prose p:first-child { color: var(--text); font-size: 1.15rem; }
-  @media (max-width: 800px) { .about { grid-template-columns: 1fr; } }
-
-  .contact { text-align: center; background: var(--accent-tint); border: 1px solid #b9e0d7; border-radius: 18px; padding: 48px 24px; }
-  .contact h2 { margin-bottom: 10px; }
-  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 20px; }
-  .handle { display: inline-flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 8px 8px 20px; font-weight: 700; color: var(--ink); }
-
-  footer { margin-top: 72px; padding: 28px 0; background: var(--ink); color: #8fa3b3; font-size: .9rem; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-  @media (max-width: 620px) { nav ul a { padding: 8px 10px; font-size: .85rem; } .brand { display: none; } }
+:root{--bg:#e9e8ea;--card:#fff;--line:#d5d2d6;--text:#2b272b;--muted:#68636a;--a:#6d1230;--b:#7d1736;--grad:linear-gradient(100deg,#4e0a20,#8c1d40 55%,#5c0f29)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(700px 500px at 100% 0,#8c1d4022,transparent 70%),radial-gradient(600px 500px at 0 35%,#ffffffcc,transparent 70%),var(--bg);color:var(--text);line-height:1.65}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+a{color:var(--b)}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:#ffffffd9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
+.brand{color:var(--text);font-weight:800;text-decoration:none}
+nav ul{list-style:none;display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px}
+nav ul a{display:block;padding:8px 18px;border-radius:99px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.9rem}
+nav ul a.on{background:var(--grad);color:#fff}
+.view{display:none}.view.on{display:block;animation:up .45s ease both}
+.welcome{text-align:center;padding:96px 0 40px}
+.welcome h1{font-size:clamp(3.4rem,17vw,6rem);font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .8s ease both}
+.welcome p{max-width:440px;margin:14px auto 0;font-size:1.15rem;animation:up .8s .2s ease both}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);font:700 .95rem system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--a)}.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 28px #4e0a2044}
+section{padding:56px 0 0}
+.head{margin-bottom:22px}.head h2{font-size:clamp(1.7rem,6vw,2.4rem)}
+.kicker{color:var(--b);font-weight:800;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+.jobs{display:grid;gap:14px;color:var(--muted)}
+.job,.card,.stat,.who,.contact,.note{background:linear-gradient(160deg,#fff,#f6f5f7);border:1px solid var(--line);border-radius:22px}
+.job{padding:22px 20px;transition:border-color .2s,opacity .6s,transform .6s}.job:hover{border-color:#6d123088}
+.job ul{list-style:none}
+.job li{display:grid;grid-template-columns:48px 1fr;gap:14px;position:relative;padding-bottom:18px}
+.job li:last-child{padding-bottom:0}
+.job li:not(:last-child)::after{content:"";position:absolute;left:23px;top:52px;bottom:5px;width:2px;background:linear-gradient(var(--a),#6d123044)}
+.job i{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--grad);border:1px solid #4e0a20;color:#fff;font-style:normal;font-weight:800;font-size:1.15rem}
+.job b{display:block;color:var(--text)}.job span,.job small{display:block;font-size:.9rem;line-height:1.45}
+.job p{margin:12px 0 0 62px;font-size:.85rem}
+.status{display:inline-block;margin-bottom:16px;padding:3px 11px;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.status.here{background:#6d1230;color:#fff}.status.gone{background:#e4e2e5;color:#57525a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{padding:22px}.card p{color:var(--muted)}.card h3{margin-bottom:8px;font-size:1.1rem}
+.tag{display:inline-block;color:var(--b);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.note{text-align:center;padding:40px 24px;border-color:#6d123055;box-shadow:0 20px 60px #4e0a2022}
+.note p,.who p{color:var(--muted);margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{padding:16px 8px;text-align:center}
+.stat b{display:block;font-size:clamp(1.4rem,7vw,2.2rem);font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.stat span{display:block;color:var(--muted);font-size:.75rem;line-height:1.35}
+.who,.contact{padding:30px 22px}
+.contact{text-align:center}.contact p{color:var(--muted);margin:10px 0 20px}
+.handle{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;padding:8px 8px 8px 20px;border:1px solid var(--line);border-radius:99px;font-weight:800;background:#fff}
+footer{margin-top:72px;padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+.reveal{opacity:0;transform:translateY(20px)}.reveal.in{opacity:1;transform:none}
+.note.reveal{transition:opacity .6s,transform .6s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:480px){.brand{font-size:.9rem}nav ul a{padding:8px 13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.job,.card,.stat,.who,.contact,.note{box-shadow:0 10px 30px #2b0a1514}
+.note{background:var(--grad);border:0;color:#fff}.note p{color:#f3e3e8}.note .btn{background:#fff;color:#6d1230;box-shadow:none}
+.note .btn{margin-top:22px}
 </style>
 </head>
 <body>
@@ -121,8 +74,6 @@
       <a class="brand" href="#">didakiandmasa</a>
       <ul>
         <li><a href="#" data-r="home">Home</a></li>
-        <li><a href="#experience" data-r="experience">Experience</a></li>
-        <li><a href="#about" data-r="about">About</a></li>
         <li><a href="#contact" data-r="contact">Contact</a></li>
       </ul>
     </nav>
@@ -131,280 +82,47 @@
 
 <!-- HOME -->
 <main class="view on" id="v-home">
-  <div class="hero">
+  <div class="hero welcome">
     <div class="wrap">
-      <div class="kicker">didakiandmasa &middot; Community management and moderation</div>
-      <h1>Community manager and moderator with 8 years of leadership experience.</h1>
-      <p>I lead teams, moderate communities and support members across more than 100 servers. I'm calm under pressure, fair in my decisions and committed to keeping people safe, supported and welcome.</p>
-      <div class="btns">
-        <a class="btn primary" href="#experience">See my experience</a>
-        <a class="btn ghost" href="#contact">Get in touch</a>
-      </div>
+      <h1>Welcome.</h1>
+      <p>Hi, I'm Aki. This is where I've worked, what I've done, and where I am now.</p>
+      <div class="btns"><button type="button" class="btn primary" data-jump="work">See my work</button><a class="btn" href="#contact">Contact me</a></div>
     </div>
   </div>
 
   <div class="wrap">
-    <div class="stats">
-      <div class="stat"><b>100+</b><span>servers staffed</span></div>
-      <div class="stat"><b>8 years</b><span>in online communities, since 2018</span></div>
-      <div class="stat"><b>100k+</b><span>members in the largest community I've worked in</span></div>
-      <div class="stat"><b>6+</b><span>platforms, from Discord to TikTok</span></div>
-    </div>
-<section>
-      <div class="head">
-        <div class="kicker">Experience at a glance</div>
-        <h2>Positions I've held.</h2>
-        <p>From entry-level helper to chief executive, I've worked at every level of a community team.</p>
+    <section id="work">
+      <div class="head"><div class="kicker">Now</div><h2>Where I'm currently working.</h2></div>
+      <div class="jobs">
+        <div class="job"><div class="status here">Still here</div><ul><li><i aria-hidden="true">T</i><div><b>Developer</b><span>The Trusted Community</span><small>About 2–3 years – present</small></div></li><li><i aria-hidden="true">T</i><div><b>Team Member</b><span>The Trusted Community</span><small>About 2–3 years – present</small></div></li></ul><p>I also run the Discord server and co-own the bot.</p></div>
+        <div class="job"><div class="status here">Still here</div><ul><li><i aria-hidden="true">J</i><div><b>Developer</b><span>Jufo Events</span><small>6 Dec 2026 – present</small></div></li><li><i aria-hidden="true">J</i><div><b>Discord Manager</b><span>Jufo Events</span><small>6 Dec 2026 – present</small></div></li></ul></div>
       </div>
-      <div class="chips"><span class="chip">CEO</span><span class="chip">Owner</span><span class="chip">Co-owner</span><span class="chip">President</span><span class="chip">Community Manager</span><span class="chip">Manager</span><span class="chip">Support Manager</span><span class="chip">Marketing Manager</span><span class="chip">Administrator</span><span class="chip">Senior Moderator</span><span class="chip">Head Moderator</span><span class="chip">Moderator</span><span class="chip">Senior Support</span><span class="chip">Developer</span><span class="chip">Helper</span></div>
     </section>
-
     <section>
-      <div class="head">
-        <div class="kicker">What I do</div>
-        <h2>Core responsibilities.</h2>
-        <p>Running a community takes more than enforcing rules. These are the areas I'm responsible for.</p>
+      <div class="head"><div class="kicker">Experience</div><h2>Where I've been.</h2></div>
+      <div class="jobs">
+        <div class="job"><div class="status gone">Left Oct 2026</div><ul><li><i aria-hidden="true">B</i><div><b>Support Manager</b><span>BetterAntiSpam</span><small>Sep 2026 – Oct 2026 · 2 mos</small></div></li><li><i aria-hidden="true">B</i><div><b>Senior Support</b><span>BetterAntiSpam</span><small>Sep 2026 – Oct 2026 · 2 mos</small></div></li><li><i aria-hidden="true">B</i><div><b>Marketing Manager</b><span>BetterAntiSpam</span><small>Sep 2026 – Oct 2026 · 2 mos</small></div></li><li><i aria-hidden="true">B</i><div><b>Administrator</b><span>BetterAntiSpam</span><small>Sep 2026 – Oct 2026 · 2 mos</small></div></li></ul><p>1k+ members</p></div>
+        <div class="job"><div class="status gone">Left around 2026</div><ul><li><i aria-hidden="true">R</i><div><b>Moderator</b><span>Roberfy</span><small>c. 2026</small></div></li></ul></div>
+        <div class="job"><div class="status gone">Left around 2026</div><ul><li><i aria-hidden="true">F</i><div><b>Admin</b><span>Fave</span><small>c. 2025 – 2026</small></div></li><li><i aria-hidden="true">F</i><div><b>Junior Admin</b><span>Fave</span><small>c. 2025 – 2026</small></div></li></ul><p>8k+ members</p></div>
+        <div class="job"><div class="status gone">Left around 2025</div><ul><li><i aria-hidden="true">M</i><div><b>Helper</b><span>Mettalstate</span><small>c. 2024 – 2025</small></div></li></ul><p>100k+ members</p></div>
+        <div class="job"><div class="status gone">Left 2024</div><ul><li><i aria-hidden="true">G</i><div><b>Manager</b><span>Grinders Paradise</span><small>2023 – 2024</small></div></li><li><i aria-hidden="true">G</i><div><b>Senior Admin</b><span>Grinders Paradise</span><small>2023 – 2024</small></div></li><li><i aria-hidden="true">G</i><div><b>Admin</b><span>Grinders Paradise</span><small>2023 – 2024</small></div></li><li><i aria-hidden="true">G</i><div><b>Moderator</b><span>Grinders Paradise</span><small>2023 – 2024</small></div></li><li><i aria-hidden="true">G</i><div><b>Helper</b><span>Grinders Paradise</span><small>2023 – 2024</small></div></li></ul><p>2k+ members</p></div>
+        <div class="job"><div class="status gone">Past role</div><ul><li><i aria-hidden="true">G</i><div><b>Co-owner</b><span>GGS Gen</span></div></li><li><i aria-hidden="true">G</i><div><b>Manager</b><span>GGS Gen</span></div></li><li><i aria-hidden="true">G</i><div><b>Admin</b><span>GGS Gen</span></div></li><li><i aria-hidden="true">G</i><div><b>Moderator</b><span>GGS Gen</span></div></li><li><i aria-hidden="true">G</i><div><b>Helper</b><span>GGS Gen</span></div></li></ul></div>
+        <div class="job"><div class="status gone">Past role</div><ul><li><i aria-hidden="true">F</i><div><b>Owner</b><span>Flames Paradise</span></div></li></ul></div>
+        <div class="job"><div class="status gone">Past role</div><ul><li><i aria-hidden="true">?</i><div><b>Head Moderator</b><span>Name hidden</span></div></li><li><i aria-hidden="true">?</i><div><b>Senior Moderator</b><span>Name hidden</span></div></li><li><i aria-hidden="true">?</i><div><b>Moderator</b><span>Name hidden</span></div></li><li><i aria-hidden="true">?</i><div><b>Trial Moderator</b><span>Name hidden</span></div></li></ul><p>1.3k+ members</p></div>
       </div>
-      <div class="grid">
-        <div class="card">
-          <span class="tag">Moderation</span>
-          <h3>Keeping spaces safe</h3>
-          <p>I manage reports, enforce rules consistently and deal with spam and rule-breaking before it escalates. I explain decisions so members trust the team.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Management</span>
-          <h3>Leading the team</h3>
-          <p>I organize and train staff, set direction and make decisions. I've done this as a manager, owner, co-owner and CEO.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Events</span>
-          <h3>Hosting events</h3>
-          <p>I plan, announce and host community events, and have worked with several event-focused communities.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Support</span>
-          <h3>Helping people</h3>
-          <p>I answer questions, onboard new members and follow up with people who need help. Technical support for bot communities is a large part of my background.</p>
-        </div>
-        <div class="card">
-          <span class="tag">Development</span>
-          <h3>Dev-side experience</h3>
-          <p>I have hands-on experience on the development side of communities and bots, and I continue to build on it.</p>
-        </div>
+      <div class="grid" style="margin-top:18px">
+        <div class="card"><span class="tag">Events</span><h3>Event communities</h3><p>I've worked with several event-focused communities, from planning and announcing events to running them live.</p></div>
+        <div class="card"><span class="tag">Support</span><h3>Bot support servers</h3><p>I've worked on many support servers for bots, helping users find fixes and keeping support channels organized.</p></div>
       </div>
-    </section>
 
+    </section>
     <section>
-      <div class="head">
-        <div class="kicker">Featured</div>
-        <h2>What I'm doing now.</h2>
-      </div>
-      <div class="feature">
-        <div>
-          <span class="tag">Current</span>
-          <h3>TTC</h3>
-          <p>I'm CEO and Developer. I lead the team, set the direction and work on the dev side, all with one goal: protecting Discord users and keeping them safe.</p>
-        </div>
-        <div>
-          <span class="tag">Current</span>
-          <h3>Jufo Events</h3>
-          <p>I'm a community manager, and I run the Discord server and the community. I plan and host events and keep members active and welcome.</p>
-        </div>
-      </div>
-      <div class="btns"><a class="btn primary" href="#experience">Full experience</a></div>
-    </section>
-
-    <section>
-      <div class="head">
-        <div class="kicker">How I handle problems</div>
-        <h2>My moderation approach.</h2>
-      </div>
-      <div class="steps">
-        <div class="step"><div><b>Listen first</b><span>I get the full picture from everyone involved before I act.</span></div></div>
-        <div class="step"><div><b>Apply the rules evenly</b><span>The same rule for everyone, whether it's a new member or a friend of the team.</span></div></div>
-        <div class="step"><div><b>Explain the decision</b><span>People accept a ruling much more easily when they understand it.</span></div></div>
-        <div class="step"><div><b>Follow up</b><span>I check in afterwards, and I train staff so the next case goes smoothly.</span></div></div>
-      </div>
-    </section>
-  </div>
-</main>
-
-<!-- EXPERIENCE -->
-<main class="view" id="v-experience">
-  <div class="hero" style="padding:64px 0 56px">
-    <div class="wrap">
-      <div class="kicker">Experience</div>
-      <h1 style="font-size:clamp(2rem,4.5vw,3rem)">Eight years of community work.</h1>
-      <p>Staff on more than 100 servers across Discord, YouTube, TikTok, Twitch, WhatsApp and game communities, with leadership roles at the top.</p>
-    </div>
-  </div>
-  <div class="wrap">
-    <section style="padding-top:56px">
-      <div class="timeline">
-
-        <div class="tl">
-          <div class="meta">Current</div>
-          <div class="card">
-            <span class="tag">CEO &middot; Developer</span>
-            <h3>The Trusted Community (TTC)</h3>
-            <p>An online safety and trust community protecting Discord users. I'm currently both CEO and Developer here.</p>
-            <ul>
-              <li>Lead the team and set the direction of the community.</li>
-              <li>Focus on keeping Discord users safe.</li>
-              <li>Write update posts and changelogs so members know what changed and why.</li>
-              <li>Work on the dev side alongside the team.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tl">
-          <div class="meta">Current</div>
-          <div class="card">
-            <span class="tag">Community Manager</span>
-            <h3>Jufo Events</h3>
-            <p>I'm a community manager for Jufo Events, and I run the Discord server and the community. I plan and host events and keep members active, informed and welcome.</p>
-            <ul>
-              <li>Plan and host events for members.</li>
-              <li>Run the Discord server and the wider community.</li>
-              <li>Coordinate the staff who run them.</li>
-              <li>Keep participants engaged and the space friendly.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tl past">
-          <div class="meta">Ongoing</div>
-          <div class="card">
-            <span class="tag">Events</span>
-            <h3>Event communities</h3>
-            <p>I've worked with several event-focused communities and know how to host events that people enjoy, from planning and announcing them to running them live.</p>
-            <ul>
-              <li>Hosting and running community events.</li>
-              <li>Working with event teams to keep things organized.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tl past">
-          <div class="meta">Ongoing</div>
-          <div class="card">
-            <span class="tag">Support</span>
-            <h3>Bot support servers</h3>
-            <p>I've worked on many support servers for bots. People come to these when a bot isn't doing what they expect, so patience and clear explanations matter.</p>
-            <ul>
-              <li>Helped users find answers and fixes.</li>
-              <li>Kept support channels organized.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tl past">
-          <div class="meta">Overall</div>
-          <div class="card">
-            <h3>100+ servers across 6+ platforms</h3>
-            <p>Discord, YouTube, TikTok, Twitch, WhatsApp, Minecraft and other game communities, in staff, senior moderator, management and leadership roles. Across these I've learned how to moderate, run a team and support the people in a community.</p>
-          </div>
-        </div>
-
-        <div class="tl past">
-          <div class="meta">Former roles</div>
-          <div class="grid">
-            <div class="card">
-              <span class="tag">Manager</span>
-              <h3>Grinders Paradise</h3>
-              <p>As community manager I looked after the staff team, the members and the day-to-day running of the community.</p>
-              <ul><li>2k+ members.</li></ul>
-            </div>
-            <div class="card">
-              <span class="tag">Helper</span>
-              <h3>Mettalstate</h3>
-              <p>A very large community of over 100,000 members, where I helped members as part of the team.</p>
-              <ul><li>100k+ members.</li></ul>
-            </div>
-            <div class="card">
-              <span class="tag">Support Manager</span>
-              <h3><span class="redact" role="img" aria-label="Name hidden"></span><span class="hid">name hidden</span></h3>
-              <p>The support server for an anti-spam tool, where users come for help setting it up and dealing with spam on their servers. I handled the technical support side.</p>
-              <ul><li>1k+ members.</li></ul>
-            </div>
-            <div class="card">
-              <span class="tag">Admin</span>
-              <h3>Fave</h3>
-              <p>A community where I was an admin, helping run the server and keep it in order.</p>
-              <ul><li>8k+ members.</li></ul>
-            </div>
-            <div class="card">
-              <span class="tag">Owner</span>
-              <h3>Flames Paradise</h3>
-              <p>A community I owned, responsible for the team, the rules and the direction of the server.</p>
-              
-            </div>
-            <div class="card">
-              <span class="tag">Head Moderator</span>
-              <h3><span class="redact s" role="img" aria-label="Name hidden"></span><span class="hid">name hidden</span></h3>
-              <p>A YouTuber's community, where I was head moderator. I led the moderation team and was close to being promoted to admin.</p>
-              <ul><li>1.3k+ members.</li></ul>
-            </div>
-            <div class="card">
-              <span class="tag">Co-owner</span>
-              <h3>GGS Gen</h3>
-              <p>A Minecraft server where I was co-owner, sharing the running of the community and the big decisions.</p>
-              
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <section>
-      <div class="head">
-        <div class="kicker">What I bring</div>
-        <h2>What you get when I join your team.</h2>
-        <p>Every skill below comes from years of doing the work, not from a course.</p>
-      </div>
-      <div class="grid">
-        <div class="card"><span class="tag">Moderation</span><h3>Calm, fair enforcement</h3><p>I deal with reports, spam and conflict quickly and evenly, and I explain decisions so members trust the team.</p></div>
-        <div class="card"><span class="tag">Leadership</span><h3>Running and training a team</h3><p>I've led teams as manager, owner, president and CEO. I organize staff, train new people and make decisions when they're needed.</p></div>
-        <div class="card"><span class="tag">Events</span><h3>Hosting that people enjoy</h3><p>I plan, announce and host events, and I've worked with several event communities.</p></div>
-        <div class="card"><span class="tag">Support</span><h3>Patient, kind help</h3><p>I answer questions, guide new members and check in on people who are struggling. I help for free.</p></div>
-        <div class="card"><span class="tag">Communication</span><h3>Clear writing</h3><p>Announcements, update posts and changelogs that people actually read and understand.</p></div>
-        <div class="card"><span class="tag">Availability</span><h3>Almost always online</h3><p>I'm online almost 24/7, so questions and problems get a quick response, whatever the time zone.</p></div>
-        <div class="card"><span class="tag">Development</span><h3>Dev-side knowledge</h3><p>Experience around bots and the technical side of communities, and I keep learning.</p></div>
-      </div>
-    </section>
-  </div>
-</main>
-
-<!-- ABOUT -->
-<main class="view" id="v-about">
-  <div class="hero" style="padding:64px 0 56px">
-    <div class="wrap">
-      <div class="kicker">About</div>
-      <h1 style="font-size:clamp(2rem,4.5vw,3rem)">Someone you can come to for help.</h1>
-    </div>
-  </div>
-  <div class="wrap">
-    <section style="padding-top:56px">
-      <div class="about">
-        <div class="prose">
-          <p>I'm didakiandmasa. I've spent 8 years in online communities because I like making them places people feel safe and welcome.</p>
-          <p>I'm kind, and I'm patient with people who are new or struggling. If someone in a community I look after is having a hard time, I want to notice and check in, not just enforce rules.</p>
-          <p>I know how to moderate: I stay calm under pressure, treat people fairly and explain my decisions. I also like teaching, and I enjoy helping newer staff get comfortable so the whole team improves.</p>
-          <p>I'm still learning about development, and I'm thinking about moving toward cybersecurity because it fits what I already care about, which is keeping people safe online.</p>
-          <div class="btns">
-            <a class="btn primary" href="#contact">Contact me</a>
-            <!-- change this link if your anime site lives somewhere else -->
-            <a class="btn dark" href="../best-anime/">See my anime list</a>
-          </div>
-        </div>
-        <ul class="facts">
-          <li><span>Based in</span><span>Europe</span></li>
-          <li><span>Discord</span><span>didakiandmasa</span></li>
-          <li><span>Experience</span><span>8 years, 100+ servers</span></li>
-          <li><span>Current role</span><span>CEO, TTC</span></li>
-          <li><span>Strengths</span><span>Moderation, team leadership, community management, event hosting, technical support, marketing, writing updates, teaching</span></li>
-        </ul>
+      <div class="note">
+        <h2>Thanks for reading.</h2>
+        <p>Every role here taught me something. Some ended and some are still going, and I'm grateful for the people I met along the way. What I care about hasn't changed: people feeling safe, heard and welcome.</p>
+        <h2 style="margin-top:28px">Work with me and you get the real deal.</h2>
+        <p>The premium package. If I care about your community, I put all my effort and energy into it.</p>
+        <a class="btn primary" href="#contact">Get to know me</a>
       </div>
     </section>
   </div>
@@ -412,35 +130,85 @@
 
 <!-- CONTACT -->
 <main class="view" id="v-contact">
-  <div class="wrap" style="padding-top:72px">
-    <div class="contact">
+  <div class="wrap" style="padding-top:56px">
+    <div class="stats" style="margin:0 0 22px">
+      <div class="stat"><b>100+</b><span>servers staffed</span></div>
+      <div class="stat"><b>8 years</b><span>in online communities, since 2018</span></div>
+      <div class="stat"><b>100k+</b><span>members in the largest community I've worked in</span></div>
+    </div>
+    <div class="who">
+      <div class="kicker">Who I am</div>
+      <h2>Hi again, I'm Aki.</h2>
+      <p>I'm a quiet person who wants to help people who need it. I've been in online communities since 2018, and I like teaching and helping newer people find their feet.</p>
+      <p>I love music, anime, space and languages, especially Spanish. I'm learning to code, and I'm thinking about cybersecurity because keeping people safe matters to me.</p>
+      <p>If you're unsure about me, just say hi. I'd rather you get to know me than guess.</p>
+    </div>
+    <div class="contact" style="margin-top:22px">
       <div class="kicker">Contact</div>
-      <h2>Need help with a community?</h2>
-      <p>If you're looking for someone to moderate, manage or support your server, message me on Discord. I'm online almost 24/7, and I help for free.</p>
+      <h2>Where to find me.</h2>
+      <p>Discord is the easiest way.</p>
       <div class="handle"><span id="h">didakiandmasa</span><button class="btn primary" id="cp">Copy</button></div>
+      <div class="btns" id="links" style="justify-content:center"></div>
     </div>
   </div>
 </main>
 
 <footer>
-  <div class="wrap"><span>&copy; 2027 didakiandmasa</span><span>Community management and moderation</span></div>
+  <div class="wrap"><span>&copy; 2027 didakiandmasa</span></div>
 </footer>
 
 <script>
-  const views = ["home","experience","about","contact"];
-  function route(){
-    const h = location.hash.replace("#","") || "home";
-    const v = views.includes(h) ? h : "home";
-    views.forEach(n => document.getElementById("v-"+n).classList.toggle("on", n===v));
-    document.querySelectorAll("nav ul a").forEach(a => a.classList.toggle("on", a.dataset.r===v));
-    window.scrollTo(0,0);
+const views=["home","contact"];
+function show(v){
+  views.forEach(n=>document.getElementById("v-"+n).classList.toggle("on",n===v));
+  document.querySelectorAll("nav ul a").forEach(a=>a.classList.toggle("on",a.dataset.r===v));
+  window.scrollTo({top:0,behavior:"instant"});
+}
+// buttons switch pages directly, so they also work inside file previews
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-jump]")){document.getElementById("work").scrollIntoView({behavior:"smooth"});return}
+  const a=e.target.closest('a[href^="#"]'); if(!a)return;
+  e.preventDefault();
+  const v=a.getAttribute("href").slice(1)||"home";
+  show(v);
+  try{history.pushState(null,"","#"+v)}catch(_){}
+});
+const fromUrl=()=>show(views.includes(location.hash.slice(1))?location.hash.slice(1):"home");
+addEventListener("popstate",fromUrl); fromUrl();
+
+document.getElementById("cp").addEventListener("click",async e=>{
+  const b=e.currentTarget,name="didakiandmasa";
+  let ok=false;
+  try{await navigator.clipboard.writeText(name);ok=true}
+  catch(_){const t=document.createElement("textarea");t.value=name;document.body.appendChild(t);t.select();try{ok=document.execCommand("copy")}catch(_){}t.remove()}
+  b.textContent=ok?"Copied!":"Hold the name to copy";
+  setTimeout(()=>b.textContent="Copy",1800);
+});
+
+  // PUT YOUR LINKS BETWEEN THE QUOTES. Empty ones stay hidden.
+  const LINKS = {
+    "Discord server": "https://discord.gg/6sAtrQpf9",
+    "X (Twitter)": "https://x.com/didakiandmasa",
+    "Twitch": "https://www.twitch.tv/didakiandmasa",
+    "Spotify": "",
+    "Bluesky": "https://bsky.app/profile/didakiandmasa.bsky.social",
+    "GitHub": "https://github.com/trynarunasite",
+    "My anime list": "https://trynarunasite.github.io/best-anime/"
+  };
+  for (const [name, url] of Object.entries(LINKS)) {
+    if (!url) continue;
+    const a = document.createElement("a");
+    a.className = "btn dark"; a.href = url; a.textContent = name;
+    document.getElementById("links").appendChild(a);
   }
-  addEventListener("hashchange", route); route();
-  document.getElementById("cp").addEventListener("click", async e => {
-    try { await navigator.clipboard.writeText("didakiandmasa"); e.target.textContent = "Copied"; }
-    catch(_) { e.target.textContent = "didakiandmasa"; }
-    setTimeout(() => e.target.textContent = "Copy", 1800);
-  });
+
+  // fade roles in while scrolling
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: 0.08 });
+    document.querySelectorAll(".job, .note").forEach(el => { el.classList.add("reveal"); io.observe(el); });
+  }
 </script>
 </body>
 </html>
